@@ -1,0 +1,9 @@
+D:\Servicos\Para o CD RW\Prog\C# .NET\MCBPicViewer\MCBPicViewer\bin\Debug\MCBPicViewer.exe
+D:\Servicos\Para o CD RW\Prog\C# .NET\MCBPicViewer\MCBPicViewer\bin\Debug\MCBPicViewer.pdb
+D:\Servicos\Para o CD RW\Prog\C# .NET\MCBPicViewer\MCBPicViewer\obj\Debug\ResolveAssemblyReference.cache
+D:\Servicos\Para o CD RW\Prog\C# .NET\MCBPicViewer\MCBPicViewer\obj\Debug\MCBPicViewer.Form1.resources
+D:\Servicos\Para o CD RW\Prog\C# .NET\MCBPicViewer\MCBPicViewer\obj\Debug\MCBPicViewer.Properties.Resources.resources
+D:\Servicos\Para o CD RW\Prog\C# .NET\MCBPicViewer\MCBPicViewer\obj\Debug\MCBPicViewer.csproj.GenerateResource.Cache
+D:\Servicos\Para o CD RW\Prog\C# .NET\MCBPicViewer\MCBPicViewer\obj\Debug\MCBPicViewer.exe
+D:\Servicos\Para o CD RW\Prog\C# .NET\MCBPicViewer\MCBPicViewer\obj\Debug\MCBPicViewer.pdb
+D:\Servicos\Para o CD RW\Prog\C# .NET\MCBPicViewer\MCBPicViewer\obj\Debug\MCBPicViewer.fmOverwrite.resources
