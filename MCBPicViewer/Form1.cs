@@ -1,9 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
+using System.Linq;
+using System.Threading;
 using System.Windows.Forms;
 using System.IO;
 
@@ -12,7 +10,7 @@ namespace MCBPicViewer
     public partial class Form1 : Form
     {
 
-        private string appDir;
+        private readonly string appDir;
 
         public Form1()
         {
@@ -27,35 +25,34 @@ namespace MCBPicViewer
         {
             cbDirs.Items.Clear();
             cbCpy.Items.Clear();
-            string[] dirs = Directory.GetDirectories(appDir);
+            var dirs = Directory.GetDirectories(appDir);
             cbDirs.Items.Add("(Nenhum)");
-            foreach (string dir in dirs)
+            foreach (var dir in dirs)
             {
+                // ReSharper disable AssignNullToNotNullAttribute
                 cbDirs.Items.Add(Path.GetFileName(dir));
                 cbCpy.Items.Add(Path.GetFileName(dir));
+                // ReSharper restore AssignNullToNotNullAttribute
             }
             cbDirs.SelectedIndex = 0;
         }
 
         private void FillFiles()
         {
-            string pathFiles = String.Empty;
-            if (cbDirs.SelectedIndex == 0)
-                pathFiles = appDir;
-            else
-                pathFiles = Path.Combine(appDir, cbDirs.Text);
+            var pathFiles = cbDirs.SelectedIndex == 0 ?
+                appDir :
+                Path.Combine(appDir, cbDirs.Text);
 
-            List<string> files = new List<string>();
+            var files = new List<string>();
             files.AddRange(Directory.GetFiles(pathFiles, "*.jp*g"));
             files.AddRange(Directory.GetFiles(pathFiles, "*.avi"));
             files.AddRange(Directory.GetFiles(pathFiles, "*.mp*g"));
             files.AddRange(Directory.GetFiles(pathFiles, "*.wmv"));
             files.AddRange(Directory.GetFiles(pathFiles, "*.flv"));
-            lsFiles.Items.Clear();
-            foreach (string file in files)
-            {
-                lsFiles.Items.Add(Path.GetFileName(file));
-            }
+
+            lsFiles.DataSource = null;
+            lsFiles.DataSource = files.Select(Path.GetFileName).ToList();
+            lbCount.Text = lsFiles.Items.Count.ToString("D5");
         }
 
         private void cbDirs_SelectedIndexChanged(object sender, EventArgs e)
@@ -65,13 +62,14 @@ namespace MCBPicViewer
 
         private void FillPicture()
         {
-            if (lsFiles.SelectedIndex == -1) return;
+            if (lsFiles.SelectedIndex == -1)
+            {
+                pic.Image = null;
+                return;
+            }
             try
             {
-                string pathFile = String.Empty;
-
-                pathFile = GetSelectedFile();
-
+                var pathFile = GetSelectedFile();
                 pic.ImageLocation = pathFile;
             }
             catch (Exception ex)
@@ -82,10 +80,9 @@ namespace MCBPicViewer
 
         private string GetSelectedFile()
         {
-            if (cbDirs.SelectedIndex == 0)
-                return Path.Combine(appDir, lsFiles.Text);
-            else
-                return Path.Combine(Path.Combine(appDir, cbDirs.Text), lsFiles.Text);
+            return Path.Combine(cbDirs.SelectedIndex == 0 ?
+                appDir :
+                Path.Combine(appDir, cbDirs.Text), lsFiles.Text);
         }
 
         private string GetPathCopy(string file)
@@ -100,7 +97,7 @@ namespace MCBPicViewer
 
         private void RefreshFiles()
         {
-            int sel = lsFiles.SelectedIndex;
+            var sel = lsFiles.SelectedIndex;
             RefreshDirs();
             FillFiles();
             if (sel == -1) return;
@@ -113,9 +110,9 @@ namespace MCBPicViewer
 
         private void RefreshDirs()
         {
-            string selText = cbDirs.Text;
+            var selText = cbDirs.Text;
             FillDirs();
-            int sel = cbDirs.Items.IndexOf(selText);
+            var sel = cbDirs.Items.IndexOf(selText);
             if (sel == -1) return;
             if (cbDirs.Items.Count == -1) return;
             if (sel < cbDirs.Items.Count)
@@ -130,25 +127,25 @@ namespace MCBPicViewer
             {
                 if (lsFiles.SelectedIndex == -1) return;
                 if (cbCpy.Text == String.Empty) return;
-                string origem = GetSelectedFile();
-                string destino = GetPathCopy(lsFiles.Text);
+                var origem = GetSelectedFile();
+                var destino = GetPathCopy(lsFiles.Text);
 
+                // ReSharper disable AssignNullToNotNullAttribute
                 if (!Directory.Exists(Path.GetDirectoryName(destino)))
                     Directory.CreateDirectory(Path.GetDirectoryName(destino));
                 else if (File.Exists(destino))
                 {
-                    fmOverwrite fm = new fmOverwrite();
-                    fm.FileName = destino;
+                    var fm = new fmOverwrite { FileName = destino };
                     switch (fm.ShowDialog())
                     {
                         case DialogResult.OK:
                             File.Delete(destino);
                             break;
                         case DialogResult.Retry:
-                            string fl = Path.GetFileNameWithoutExtension(destino);
-                            string ex = Path.GetExtension(destino);
-                            string dr = Path.GetDirectoryName(destino);
-                            string newName =
+                            var fl = Path.GetFileNameWithoutExtension(destino);
+                            var ex = Path.GetExtension(destino);
+                            var dr = Path.GetDirectoryName(destino);
+                            var newName =
                                 String.Format("{0}_{1}{2}", fl,
                                 DateTime.Now.ToString("yyyyMMddHHmmss"),
                                 ex);
@@ -158,6 +155,7 @@ namespace MCBPicViewer
                             return;
                     }
                 }
+                // ReSharper restore AssignNullToNotNullAttribute
                 File.Move(origem, destino);
                 RefreshFiles();
                 FillPicture();
@@ -186,24 +184,25 @@ namespace MCBPicViewer
 
         private void Form1_KeyDown(object sender, KeyEventArgs e)
         {
-            if ((e.KeyCode == Keys.Up) || (e.KeyCode == Keys.Down))
+            switch (e.KeyCode)
             {
-                if (!lsFiles.Focused)
-                {
+                case Keys.Down:
+                case Keys.Up:
+                    if (lsFiles.Focused) return;
                     lsFiles.Focus();
                     e.Handled = true;
-                }
+                    break;
+                case Keys.Escape:
+                    Close();
+                    break;
+                default:
+                    if (!cbCpy.Focused)
+                    {
+                        cbCpy.Focus();
+                        e.Handled = true;
+                    }
+                    break;
             }
-            else if (!cbCpy.Focused)
-            {
-                cbCpy.Focus();
-                e.Handled = true;
-            }
-        }
-
-        private void Form1_KeyUp(object sender, KeyEventArgs e)
-        {
-
         }
     }
 }

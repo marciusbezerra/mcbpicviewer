@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
+            this.lbCount = new System.Windows.Forms.Label();
             this.pic = new System.Windows.Forms.PictureBox();
             this.panel2 = new System.Windows.Forms.Panel();
             this.lsFiles = new System.Windows.Forms.ListBox();
@@ -55,6 +56,7 @@
             // 
             // splitContainer1.Panel1
             // 
+            this.splitContainer1.Panel1.Controls.Add(this.lbCount);
             this.splitContainer1.Panel1.Controls.Add(this.pic);
             // 
             // splitContainer1.Panel2
@@ -65,6 +67,17 @@
             this.splitContainer1.Size = new System.Drawing.Size(919, 496);
             this.splitContainer1.SplitterDistance = 832;
             this.splitContainer1.TabIndex = 2;
+            // 
+            // lbCount
+            // 
+            this.lbCount.AutoSize = true;
+            this.lbCount.Font = new System.Drawing.Font("Arial Rounded MT Bold", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbCount.ForeColor = System.Drawing.Color.White;
+            this.lbCount.Location = new System.Drawing.Point(8, 8);
+            this.lbCount.Name = "lbCount";
+            this.lbCount.Size = new System.Drawing.Size(54, 22);
+            this.lbCount.TabIndex = 1;
+            this.lbCount.Text = "0000";
             // 
             // pic
             // 
@@ -96,7 +109,7 @@
             this.lsFiles.FormattingEnabled = true;
             this.lsFiles.Location = new System.Drawing.Point(0, 0);
             this.lsFiles.Name = "lsFiles";
-            this.lsFiles.Size = new System.Drawing.Size(83, 403);
+            this.lsFiles.Size = new System.Drawing.Size(83, 409);
             this.lsFiles.TabIndex = 0;
             this.lsFiles.SelectedIndexChanged += new System.EventHandler(this.lsFiles_SelectedIndexChanged);
             // 
@@ -136,8 +149,8 @@
             this.cbCpy.Size = new System.Drawing.Size(83, 21);
             this.cbCpy.Sorted = true;
             this.cbCpy.TabIndex = 1;
-            this.cbCpy.Leave += new System.EventHandler(this.cbCpy_Leave);
             this.cbCpy.Enter += new System.EventHandler(this.cbCpy_Enter);
+            this.cbCpy.Leave += new System.EventHandler(this.cbCpy_Leave);
             // 
             // btCopiar
             // 
@@ -182,15 +195,20 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.Black;
             this.ClientSize = new System.Drawing.Size(919, 496);
+            this.ControlBox = false;
             this.Controls.Add(this.splitContainer1);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.KeyPreview = true;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "Form1";
+            this.Opacity = 0.9D;
             this.Text = "MCB Media Organizer";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
-            this.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.Form1_KeyPress);
-            this.KeyUp += new System.Windows.Forms.KeyEventHandler(this.Form1_KeyUp);
             this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Form1_KeyDown);
+            this.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.Form1_KeyPress);
             this.splitContainer1.Panel1.ResumeLayout(false);
+            this.splitContainer1.Panel1.PerformLayout();
             this.splitContainer1.Panel2.ResumeLayout(false);
             this.splitContainer1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pic)).EndInit();
@@ -214,6 +232,7 @@
         private System.Windows.Forms.ComboBox cbDirs;
         private System.Windows.Forms.PictureBox pic;
         private System.Windows.Forms.Button btCopiar;
+        private System.Windows.Forms.Label lbCount;
     }
 }
 
